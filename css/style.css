@@ -1,0 +1,172 @@
+/* Basic body and links */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #fafafa;
+  color: #333;
+  scroll-behavior: smooth;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Navbar */
+nav {
+  background-color: #bebce4;
+  color: white;
+  padding: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: row;
+}
+
+.nav-links a {
+  color: white;
+  margin-left: 16px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #facc15;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 24px;
+}
+
+/* Main content */
+main {
+  padding: 32px;
+  /* max-width: 1000px; */
+  margin: auto;
+}
+
+/* Content Section: image-left, text-right */
+.content-section .content-container {
+  display: flex;
+  flex-direction: row; /* side by side on large screens */
+  align-items: flex-start; /* align text at top of image */
+  gap: 32px;
+}
+
+
+/* Make image nearly full viewport height */
+.full-height-img {
+  height: 80vh;           /* nearly full viewport height */
+  width: 100%;            /* maintain aspect ratio */
+  max-width: 100%;       
+  border-radius: 12px;
+  object-fit: contain;   
+}
+
+
+/* Text sizing */
+.text-content {
+  width: 45%;               /* remaining space */
+  text-align: left;
+}
+
+/* Image and Text animations */
+.fade-in-left, .fade-in-right {
+  opacity: 0;
+  transform: translateY(50px); /* initial position */
+  transition: all 0.8s ease;
+}
+
+.fade-in-left {
+  transform: translateX(-30px) translateY(50px);
+}
+.fade-in-right {
+  transform: translateX(30px) translateY(50px);
+}
+
+.fade-in-left.visible, .fade-in-right.visible {
+  opacity: 1;
+  transform: translateX(0) translateY(0);
+}
+
+/* Image and Text sizing */
+.content-section img {
+  width: 45%;
+  border-radius: 12px;
+}
+
+.text-content {
+  width: 55%;
+  text-align: left;
+}
+
+/* Section headings */
+.section h2 {
+  color: #4f46e5;
+}
+
+/* Footer */
+footer {
+  background-color: #bebce4;
+  color: white;
+  text-align: center;
+  padding: 16px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .content-section .content-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .full-height-img {
+    width: 100%;
+    height: 50vh; /* shorter on mobile to avoid very tall image */
+  }
+
+  .text-content {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Responsive Navbar for small screens */
+@media (max-width: 1080px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .nav-links a {
+    margin: 8px 0;
+    padding: 8px 0;
+  }
+
+  .nav-links.active {
+    max-height: 500px; /* adjust based on number of links */
+  }
+}
